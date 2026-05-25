@@ -1,0 +1,12 @@
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+*.log
+logs/
+.env
+.DS_Store
+Thumbs.db
+hs_err_pid*
+replay_pid*
