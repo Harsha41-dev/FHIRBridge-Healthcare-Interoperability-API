@@ -570,7 +570,7 @@ Response body:
 }
 ```
 
-The Bucket4j buckets are stored in memory, so rate limiting is per application instance. A larger deployment could move this to API Gateway/WAF or a distributed Redis-backed setup.
+The Bucket4j buckets are stored in memory, so rate limiting is per application instance. The Redis service configured by Docker Compose is used for selected read caching; it does not back these rate-limit buckets. A larger deployment could move limits to API Gateway/WAF or a distributed Redis-backed setup.
 
 ## Idempotency
 
