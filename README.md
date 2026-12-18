@@ -536,6 +536,8 @@ Default TTL:
 
 FHIRBridge keeps caching narrow: searches, Bundles, JWTs, roles, authorization decisions, and patient access grants are not cached.
 
+The deployed Render API uses an Upstash TLS connection with a scoped Redis user. Configure `REDIS_HOST`, `REDIS_PORT`, `REDIS_USERNAME`, `REDIS_PASSWORD`, and `REDIS_SSL_ENABLED=true` as server-side environment variables. The local `.env.example` uses an unauthenticated local Redis connection instead.
+
 Authorization still runs on every request, so cached Patient data does not bypass patient-level access checks.
 
 ## Rate Limiting
@@ -661,6 +663,9 @@ SPRING_DATASOURCE_USERNAME=postgres
 SPRING_DATASOURCE_PASSWORD=<password>
 REDIS_HOST=localhost
 REDIS_PORT=6379
+REDIS_USERNAME=
+REDIS_PASSWORD=
+REDIS_SSL_ENABLED=false
 JWT_SECRET=<long-random-secret-at-least-32-characters>
 ```
 
